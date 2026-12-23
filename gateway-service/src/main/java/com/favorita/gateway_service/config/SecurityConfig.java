@@ -84,8 +84,8 @@ public class SecurityConfig {
                 // CSRF activo (correcto para formularios)
                 .csrf(csrf -> csrf.disable()) // No recomendado para formularios
                 .authorizeExchange(exchanges -> exchanges
-                    // .pathMatchers(publicEndpoints()).permitAll()
-                    .pathMatchers("").permitAll()
+                    .pathMatchers(publicEndpoints()).permitAll()
+                    // .pathMatchers("").permitAll()
                     .anyExchange().authenticated()
                 )
 
